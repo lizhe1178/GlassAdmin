@@ -1,5 +1,5 @@
 {
-  "version": "1.0.11",
-  "download": "https://github.com/lizhe1178/GlassAdmin/raw/main/GlassAdmin-1.0.11.zip",
-  "notes": "左侧玻璃菜单 · 控制台三卡快捷入口 · 主题设置动态命名 · 编辑主题 · GitHub 更新源"
+  "version": "1.0.12",
+  "download": "https://github.com/lizhe1178/GlassAdmin/raw/main/GlassAdmin-1.0.12.zip",
+  "notes": "GitHub 更新源网络超时放宽，取不到版本时只缓存 10 分钟"
 }

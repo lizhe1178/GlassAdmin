@@ -18,12 +18,12 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
  *
  * @package GlassAdmin
  * @author 李哲
- * @version 1.0.11
+ * @version 1.0.12
  * @link https://xs2012.cn
  */
 class Plugin implements PluginInterface
 {
-    const VERSION = '1.0.11';
+    const VERSION = '1.0.12';
     const NAME    = 'GlassAdmin';
 
     /** 是否已经通过 admin/header.php 注入过头信息 */
@@ -239,13 +239,16 @@ class Plugin implements PluginInterface
         $branch = $branch === '' ? 'main' : $branch;
 
         $cacheFile = __DIR__ . '/cache/update.json';
-        $ttl       = 3 * 3600;
         $now       = time();
 
         if (is_readable($cacheFile)) {
             $cached = json_decode((string) @file_get_contents($cacheFile), true);
 
-            if (is_array($cached) && isset($cached['at']) && ($now - (int) $cached['at']) < $ttl) {
+            // 取到了版本号缓存 3 小时；上次没取到只缓存 10 分钟，避免一次网络抖动锁死一整天
+            $hit  = is_array($cached) && isset($cached['at']);
+            $ttl  = $hit && (string) ($cached['version'] ?? '') !== '' ? 3 * 3600 : 600;
+
+            if ($hit && ($now - (int) $cached['at']) < $ttl) {
                 self::$remote = array(
                     'version'  => (string) ($cached['version'] ?? ''),
                     'download' => (string) ($cached['download'] ?? ''),
@@ -286,7 +289,7 @@ class Plugin implements PluginInterface
     }
 
     /**
-     * 极简 GET，3 秒超时，优先 curl
+     * 极简 GET，5 秒超时，优先 curl
      *
      * @param string $url
      * @return string
@@ -298,8 +301,8 @@ class Plugin implements PluginInterface
             curl_setopt_array($ch, array(
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_TIMEOUT        => 3,
-                CURLOPT_CONNECTTIMEOUT => 2,
+                CURLOPT_TIMEOUT        => 6,
+                CURLOPT_CONNECTTIMEOUT => 4,
                 CURLOPT_SSL_VERIFYPEER => false,
                 CURLOPT_USERAGENT      => 'GlassAdmin/' . self::VERSION,
             ));
