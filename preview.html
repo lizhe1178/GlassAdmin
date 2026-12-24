@@ -1,0 +1,176 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>文章 - 老李影视 - Powered by Typecho</title>
+
+    <!-- ===== 下面是模拟 Typecho 1.3 默认后台样式，仅用于本地预览，插件不会加载它 ===== -->
+    <style>
+        * { box-sizing: border-box; }
+        html { height: 100%; }
+        body { margin: 0; font-family: 'Helvetica Neue', Helvetica, Arial, -apple-system, system-ui, sans-serif; background: #F6F6F3; color: #444; font-size: 87.5%; line-height: 1.5; }
+        a { color: #467B96; text-decoration: none; }
+        h2, h3 { margin: 0; }
+        .container { width: 92%; margin: 0 auto; }
+        .row { margin: 0 -10px; }
+        .row:after { content: ''; display: table; clear: both; }
+        .col-mb-12 { float: left; width: 100%; padding: 0 10px; }
+        .clearfix:after { content: ''; display: table; clear: both; }
+        /* Typecho 1.3 顶部深色导航 */
+        .typecho-head-nav { padding: 0 10px; background: #292D33; position: relative; }
+        .typecho-head-nav nav { display: flex; align-items: center; }
+        .typecho-head-nav menu { list-style: none; margin: 0; padding: 0; display: flex; }
+        .typecho-head-nav menu menu { list-style: none; margin: 0; padding: 0; position: absolute; top: 36px; left: 0; display: none; min-width: 170px; background: #202328; z-index: 250; }
+        .typecho-head-nav menu > li { position: relative; }
+        .typecho-head-nav menu > li > a { display: inline-block; padding: 0 20px; height: 36px; line-height: 36px; color: #BBB; border-right: 1px solid #383D45; }
+        .typecho-head-nav menu > li:hover > menu { display: block; }
+        .typecho-head-nav menu menu a { display: block; padding: 0 20px; height: 34px; line-height: 34px; color: #BBB; }
+        .typecho-head-nav .menu-bar { display: none; }
+        .typecho-head-nav .operate { margin-left: auto; display: flex; }
+        .typecho-head-nav .operate a { display: inline-block; padding: 0 10px; height: 36px; line-height: 36px; color: #BBB; }
+        .main { padding: 0; }
+        .typecho-page-title { padding: 20px 0 12px; }
+        .typecho-page-title h2 { font-size: 18px; font-weight: bold; }
+        .typecho-page-title h2 a { float: right; font-size: 12px; font-weight: normal; }
+        .typecho-list-operate { margin: 1em 0; }
+        .typecho-list-operate .operate { float: left; }
+        .typecho-list-operate .search { float: right; }
+        .typecho-table-wrap { padding: 30px; background: #FFF; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; font-size: 12px; padding: 8px 10px; border-bottom: 1px solid #E9E9E6; }
+        td { padding: 10px; border-bottom: 1px solid #F3F3F0; font-size: 13px; }
+        .btn, button, select, input[type=text] { height: 30px; padding: 0 12px; border: 1px solid #D9D9D6; border-radius: 2px; background: #FFF; color: #444; font-size: 12.5px; }
+        .btn.primary { background: #467B96; border-color: #467B96; color: #FFF; }
+        .typecho-table-item { max-width: 320px; }
+    </style>
+
+    <!-- ===== 插件真正加载的两行 ===== -->
+    <link rel="stylesheet" href="assets/admin.css">
+    <script>
+        window.GA_CFG = { site: '老李影视', dark: 0, mini: 0, theme: '多元主题', themedir: 'Duoyuan' };
+        // 与插件内联启动脚本等价：在首屏绘制前套上配色/形态
+        (function () {
+            var h = document.documentElement;
+            if (window.GA_CFG.dark) { h.className += ' ga-dark'; }
+            if (window.GA_CFG.mini) { h.className += ' ga-mini'; }
+        })();
+    </script>
+    <script src="assets/admin.js" defer></script>
+</head>
+<body>
+<!-- Typecho 1.3 真实菜单结构（admin/menu.php + Widget\Menu::output） -->
+<header class="typecho-head-nav" role="navigation">
+    <nav>
+        <details class="menu-bar"><summary>菜单</summary></details>
+        <menu>
+            <li><a href="#">控制台</a>
+                <menu>
+                    <li><a href="#">概要</a></li>
+                    <li><a href="#">个人设置</a></li>
+                    <li><a href="#">插件</a></li>
+                    <li><a href="#">外观</a></li>
+                    <li><a href="#">备份</a></li>
+                    <li><a href="#">升级</a></li>
+                </menu>
+            </li>
+            <li><a href="#">撰写</a>
+                <menu>
+                    <li><a href="#">撰写文章</a></li>
+                    <li><a href="#">创建页面</a></li>
+                </menu>
+            </li>
+            <li class="focus"><a href="#">管理</a>
+                <menu>
+                    <li class="focus"><a href="#">文章</a></li>
+                    <li><a href="#">独立页面</a></li>
+                    <li><a href="#">评论</a></li>
+                    <li><a href="#">分类</a></li>
+                    <li><a href="#">标签</a></li>
+                    <li><a href="#">文件</a></li>
+                    <li><a href="#">用户</a></li>
+                </menu>
+            </li>
+            <li><a href="#">设置</a>
+                <menu>
+                    <li><a href="#">基本</a></li>
+                    <li><a href="#">评论</a></li>
+                    <li><a href="#">阅读</a></li>
+                    <li><a href="#">永久链接</a></li>
+                </menu>
+            </li>
+            <li class="operate">
+                <a class="author" href="#" title="最后登录: 1 分钟前">老李</a><a class="exit" href="#">登出</a><a href="#">网站</a>
+            </li>
+        </menu>
+    </nav>
+</header>
+
+<main class="main">
+    <div class="body container">
+        <div class="typecho-page-title">
+            <h2>文章<a href="#">新增</a></h2>
+        </div>
+        <div class="row typecho-page-main" role="main">
+            <div class="col-mb-12 col-tb-12 typecho-list">
+                <div class="typecho-list-operate clearfix">
+                    <form method="post">
+                        <div class="operate">
+                            <select>
+                                <option>删除</option>
+                                <option>隐藏</option>
+                            </select>
+                            <button type="submit" class="btn">应用</button>
+                        </div>
+                        <div class="search" role="search">
+                            <input type="text" placeholder="搜索标题…">
+                            <button type="submit" class="btn">筛选</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="typecho-table-wrap">
+                    <table class="typecho-list-table">
+                        <thead>
+                        <tr>
+                            <th style="width:26px"><input type="checkbox"></th>
+                            <th>标题</th>
+                            <th>作者</th>
+                            <th>分类</th>
+                            <th>评论</th>
+                            <th>日期</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td class="typecho-table-item"><a href="#">长安香火 · 第 12 集：城隍庙的灯</a></td>
+                            <td>老李</td>
+                            <td>短剧</td>
+                            <td>12</td>
+                            <td>2026-12-24</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td class="typecho-table-item"><a href="#">多元主题 1.4 更新说明</a></td>
+                            <td>老李</td>
+                            <td>主题</td>
+                            <td>8</td>
+                            <td>2026-12-23</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td class="typecho-table-item"><a href="#">图床站上线公告</a></td>
+                            <td>老李</td>
+                            <td>公告</td>
+                            <td>3</td>
+                            <td>2026-12-22</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
