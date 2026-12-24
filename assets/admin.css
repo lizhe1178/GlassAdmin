@@ -1,0 +1,1467 @@
+@charset "UTF-8";
+/*!
+ * GlassAdmin 1.0.0 —— Typecho 后台玻璃拟态皮肤
+ * 左侧竖排透明玻璃菜单 · 浅色/深色 · 不修改任何官方文件
+ * 所有规则都以 html.ga-admin 为前缀，停用插件后后台立即回到原样
+ */
+
+/* ================================================================
+ * 1. 变量
+ * ============================================================== */
+html.ga-admin {
+    --ga-side: 268px;          /* 侧栏占位（含留白） */
+    --ga-side-w: 240px;        /* 侧栏本体宽度 */
+    --ga-gap: 14px;
+    --ga-accent: #6d5efc;
+    --ga-accent-2: #22d3ee;
+    --ga-alpha: .45;
+    --ga-blur: 22px;
+    --ga-radius: 18px;
+
+    --ga-txt: #1d2433;
+    --ga-txt-2: #5a6382;
+    --ga-txt-3: #8b93ab;
+    --ga-glass: rgba(255, 255, 255, var(--ga-alpha));
+    --ga-glass-2: rgba(255, 255, 255, .45);
+    --ga-glass-3: rgba(255, 255, 255, .28);
+    --ga-line: rgba(120, 132, 178, .16);
+    --ga-line-strong: rgba(255, 255, 255, .72);
+    --ga-hover: rgba(255, 255, 255, .62);
+    --ga-shadow: 0 26px 52px -28px rgba(28, 33, 72, .55);
+    --ga-shadow-sm: 0 12px 26px -18px rgba(28, 33, 72, .5);
+    --ga-grad: linear-gradient(135deg, var(--ga-accent), var(--ga-accent-2));
+    --ga-glow: 0 10px 24px -12px var(--ga-accent);
+
+    color-scheme: light;
+}
+
+html.ga-admin.ga-dark {
+    --ga-txt: #e8ebf8;
+    --ga-txt-2: #a9b1cb;
+    --ga-txt-3: #7b849f;
+    --ga-glass: rgba(20, 24, 38, var(--ga-alpha));
+    --ga-glass-2: rgba(255, 255, 255, .06);
+    --ga-glass-3: rgba(255, 255, 255, .04);
+    --ga-line: rgba(255, 255, 255, .1);
+    --ga-line-strong: rgba(255, 255, 255, .08);
+    --ga-hover: rgba(255, 255, 255, .08);
+    --ga-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8);
+    --ga-shadow-sm: 0 16px 30px -20px rgba(0, 0, 0, .7);
+
+    color-scheme: dark;
+}
+
+/* 首屏不做过渡，避免每次进后台内容滑动一下 */
+html.ga-admin:not(.ga-anim) body,
+html.ga-admin:not(.ga-anim) #ga-side {
+    transition: none !important;
+}
+
+/* ================================================================
+ * 2. 页面底色 + 背景光斑
+ * ============================================================== */
+html.ga-admin body {
+    padding-left: var(--ga-side) !important;
+    min-height: 100vh;
+    background-color: #eceffb;
+    background-image:
+        radial-gradient(760px 620px at 2% -6%, rgba(109, 94, 252, .62), transparent 62%),
+        radial-gradient(620px 560px at 16% 96%, rgba(34, 211, 238, .5), transparent 62%),
+        radial-gradient(900px 560px at 100% -8%, rgba(255, 118, 190, .42), transparent 60%),
+        radial-gradient(820px 640px at 78% 108%, rgba(110, 170, 255, .45), transparent 64%),
+        linear-gradient(160deg, #eef0fb 0%, #f3eefb 48%, #e9f5f8 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: var(--ga-txt);
+    font-family: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, "Segoe UI", system-ui, sans-serif;
+    transition: padding-left .3s cubic-bezier(.4, 0, .2, 1), background-color .25s;
+}
+
+html.ga-admin.ga-dark body {
+    background-color: #070a12;
+    background-image:
+        radial-gradient(760px 620px at 0% -10%, rgba(109, 94, 252, .75), transparent 62%),
+        radial-gradient(620px 560px at 14% 98%, rgba(34, 211, 238, .42), transparent 62%),
+        radial-gradient(900px 560px at 102% -12%, rgba(190, 70, 160, .45), transparent 60%),
+        radial-gradient(820px 640px at 80% 110%, rgba(60, 120, 255, .45), transparent 64%),
+        linear-gradient(160deg, #0a0e19 0%, #080b14 50%, #0d0a16 100%);
+}
+
+html.ga-admin body:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: var(--ga-wall, none);
+    background-size: cover;
+    background-position: center;
+    opacity: var(--ga-wall-alpha, 0);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ================================================================
+ * 3. 侧栏骨架
+ * ============================================================== */
+html.ga-admin #ga-side {
+    position: fixed;
+    left: var(--ga-gap);
+    top: var(--ga-gap);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    width: var(--ga-side-w);
+    height: calc(100vh - var(--ga-gap) * 2);
+    padding: 14px 12px 12px;
+    box-sizing: border-box;
+    border-radius: 22px;
+    border: 1px solid var(--ga-line-strong);
+    background-color: var(--ga-glass);
+    background-image:
+        radial-gradient(120% 55% at 0% 0%, rgba(109, 94, 252, .2), transparent 62%),
+        radial-gradient(110% 60% at 100% 100%, rgba(34, 211, 238, .16), transparent 60%),
+        linear-gradient(180deg, rgba(255, 255, 255, .38), rgba(255, 255, 255, .1));
+    -webkit-backdrop-filter: blur(var(--ga-blur)) saturate(200%);
+    backdrop-filter: blur(var(--ga-blur)) saturate(200%);
+    box-shadow:
+        var(--ga-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, .95),
+        inset 0 -1px 0 rgba(255, 255, 255, .3);
+    overflow: hidden;
+    transition: width .3s cubic-bezier(.4, 0, .2, 1), transform .32s cubic-bezier(.4, 0, .2, 1), background-color .25s;
+}
+
+html.ga-admin.ga-dark #ga-side {
+    background-color: var(--ga-glass);
+    background-image:
+        radial-gradient(120% 55% at 0% 0%, rgba(109, 94, 252, .35), transparent 62%),
+        linear-gradient(180deg, rgba(30, 34, 54, .72), rgba(14, 17, 28, .46));
+    box-shadow:
+        var(--ga-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+/* 顶部品牌区 */
+html.ga-admin .ga-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 4px 12px;
+    flex: none;
+}
+
+html.ga-admin .ga-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+html.ga-admin .ga-logo {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    background: var(--ga-grad);
+    box-shadow: var(--ga-glow), inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+
+html.ga-admin .ga-brand-t {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+html.ga-admin .ga-brand-t b {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ga-txt);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+html.ga-admin .ga-brand-t small {
+    font-size: 11px;
+    color: var(--ga-txt-3);
+    letter-spacing: .6px;
+}
+
+/* 通用小圆按钮 */
+html.ga-admin .ga-icon-btn {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--ga-line);
+    background: var(--ga-glass-2);
+    color: var(--ga-txt-2);
+    cursor: pointer;
+    transition: background-color .18s, color .18s, transform .18s;
+}
+
+html.ga-admin .ga-icon-btn:hover {
+    background: var(--ga-hover);
+    color: var(--ga-txt);
+}
+
+html.ga-admin .ga-icon-btn:active {
+    transform: scale(.94);
+}
+
+html.ga-admin .ga-icon-btn svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+/* 搜索 */
+html.ga-admin .ga-search {
+    position: relative;
+    flex: none;
+    margin: 0 2px 10px;
+}
+
+html.ga-admin .ga-search svg {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    color: var(--ga-txt-3);
+    pointer-events: none;
+}
+
+html.ga-admin .ga-search input {
+    width: 100%;
+    height: 34px !important;
+    box-sizing: border-box;
+    padding: 0 10px 0 30px !important;
+    border-radius: 11px !important;
+    border: 1px solid var(--ga-line) !important;
+    background: var(--ga-glass-2) !important;
+    color: var(--ga-txt) !important;
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color .18s, box-shadow .18s, background-color .18s;
+}
+
+html.ga-admin .ga-search input::placeholder {
+    color: var(--ga-txt-3);
+}
+
+html.ga-admin .ga-search input:focus {
+    border-color: var(--ga-accent) !important;
+    box-shadow: 0 0 0 3px rgba(109, 94, 252, .16) !important;
+    background: rgba(255, 255, 255, .72) !important;
+}
+
+html.ga-admin.ga-dark .ga-search input:focus {
+    background: rgba(255, 255, 255, .1) !important;
+}
+
+/* ================================================================
+ * 4. 菜单
+ * ============================================================== */
+html.ga-admin .ga-nav {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 2px 2px 6px;
+    margin: -2px -2px 0;
+    scrollbar-width: thin;
+}
+
+html.ga-admin .ga-group {
+    margin-bottom: 4px;
+}
+
+html.ga-admin .ga-parent {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 12px;
+    color: var(--ga-txt-2);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .18s, color .18s;
+}
+
+html.ga-admin .ga-parent:hover {
+    background: var(--ga-hover);
+    color: var(--ga-txt);
+    text-decoration: none;
+}
+
+html.ga-admin .ga-ico {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    color: currentColor;
+    opacity: .9;
+}
+
+html.ga-admin .ga-ico svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+}
+
+html.ga-admin .ga-label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+html.ga-admin .ga-caret {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    display: grid;
+    place-items: center;
+    color: var(--ga-txt-3);
+    transition: transform .24s cubic-bezier(.4, 0, .2, 1);
+}
+
+html.ga-admin .ga-caret svg {
+    width: 12px;
+    height: 12px;
+}
+
+html.ga-admin .ga-group.open > .ga-parent > .ga-caret {
+    transform: rotate(90deg);
+}
+
+/* 展开的父级 */
+html.ga-admin .ga-group.open > .ga-parent {
+    color: var(--ga-txt);
+    background: var(--ga-glass-3);
+}
+
+/* 当前所在分组 */
+html.ga-admin .ga-group.active > .ga-parent {
+    color: #fff;
+    background: var(--ga-grad);
+    box-shadow: var(--ga-glow);
+}
+
+html.ga-admin .ga-group.active > .ga-parent .ga-caret {
+    color: rgba(255, 255, 255, .8);
+}
+
+/* 子菜单 */
+html.ga-admin .ga-sub {
+    position: relative;
+    margin: 2px 0 2px 20px;
+    padding-left: 12px;
+    border-left: 1px solid var(--ga-line);
+    display: none;
+}
+
+html.ga-admin .ga-group.open > .ga-sub {
+    display: block;
+}
+
+html.ga-admin .ga-item {
+    display: block;
+    position: relative;
+    height: 32px;
+    line-height: 32px;
+    padding: 0 10px;
+    margin: 1px 0;
+    border-radius: 10px;
+    font-size: 12.5px;
+    color: var(--ga-txt-2);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color .16s, color .16s;
+}
+
+html.ga-admin .ga-item:hover {
+    background: var(--ga-hover);
+    color: var(--ga-txt);
+    text-decoration: none;
+}
+
+html.ga-admin .ga-item.active {
+    color: var(--ga-accent);
+    font-weight: 600;
+    background: rgba(109, 94, 252, .12);
+}
+
+html.ga-admin.ga-dark .ga-item.active {
+    background: rgba(109, 94, 252, .22);
+    color: #b8aefc;
+}
+
+html.ga-admin .ga-item.active:before {
+    content: "";
+    position: absolute;
+    left: -13px;
+    top: 50%;
+    width: 3px;
+    height: 16px;
+    margin-top: -8px;
+    border-radius: 3px;
+    background: var(--ga-grad);
+}
+
+html.ga-admin .ga-group.hide {
+    display: none;
+}
+
+html.ga-admin .ga-empty {
+    display: none;
+    padding: 14px 8px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ga-txt-3);
+}
+
+html.ga-admin .ga-nav.is-empty .ga-empty {
+    display: block;
+}
+
+html.ga-admin .ga-nav.is-empty .ga-group {
+    display: none;
+}
+
+/* ================================================================
+ * 5. 侧栏底部（主题切换 + 用户）
+ * ============================================================== */
+html.ga-admin .ga-foot {
+    flex: none;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--ga-line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+html.ga-admin .ga-tools {
+    display: flex;
+    gap: 8px;
+}
+
+html.ga-admin .ga-tools .ga-icon-btn {
+    flex: 1;
+    width: auto;
+    height: 32px;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ga-txt-2);
+    background: var(--ga-glass-2);
+}
+
+html.ga-admin .ga-tools .ga-icon-btn span {
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+html.ga-admin .ga-user {
+    display: block;
+    margin: 0 -2px;
+}
+
+html.ga-admin .ga-user .operate {
+    float: none !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+html.ga-admin .ga-user .operate a {
+    display: inline-block !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    height: 28px;
+    line-height: 28px;
+    border: 1px solid var(--ga-line) !important;
+    border-radius: 10px;
+    background: var(--ga-glass-2) !important;
+    color: var(--ga-txt-2) !important;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color .16s, color .16s;
+}
+
+html.ga-admin .ga-user .operate a:hover {
+    background: var(--ga-hover) !important;
+    color: var(--ga-txt) !important;
+    text-decoration: none;
+}
+
+html.ga-admin .ga-user .operate a.author {
+    max-width: 100%;
+    flex: 1 1 100%;
+    height: 30px;
+    line-height: 30px;
+    border: 0 !important;
+    border-radius: 10px;
+    background: transparent !important;
+    color: var(--ga-txt) !important;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding-left: 22px !important;
+    position: relative;
+}
+
+html.ga-admin .ga-user .operate a.author:before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: #2fbf71;
+    box-shadow: 0 0 0 3px rgba(47, 191, 113, .18);
+}
+
+html.ga-admin .ga-user .operate a.author:hover {
+    background: var(--ga-hover) !important;
+}
+
+html.ga-admin .ga-user .operate a.exit:hover {
+    color: #f0563d !important;
+}
+
+/* ================================================================
+ * 6. 收起形态（图标栏，悬停展开）
+ * ============================================================== */
+html.ga-admin.ga-mini body {
+    padding-left: 100px !important;
+}
+
+html.ga-admin.ga-mini #ga-side {
+    width: 72px;
+}
+
+html.ga-admin.ga-mini #ga-side:hover {
+    width: var(--ga-side-w);
+}
+
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-brand-t,
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-search,
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-label,
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-caret,
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-sub,
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-tools,
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-user,
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-collapse,
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-empty {
+    display: none;
+}
+
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-head {
+    justify-content: center;
+    padding-bottom: 10px;
+}
+
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-parent {
+    justify-content: center;
+    padding: 0;
+}
+
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-group {
+    margin-bottom: 6px;
+}
+
+html.ga-admin.ga-mini #ga-side:not(:hover) .ga-foot {
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+html.ga-admin .ga-collapse svg {
+    transition: transform .3s;
+}
+
+html.ga-admin.ga-mini .ga-collapse svg {
+    transform: rotate(180deg);
+}
+
+/* 侧栏滚动条 */
+html.ga-admin .ga-nav::-webkit-scrollbar {
+    width: 6px;
+}
+
+html.ga-admin .ga-nav::-webkit-scrollbar-thumb {
+    background: rgba(130, 140, 180, .35);
+    border-radius: 6px;
+}
+
+html.ga-admin .ga-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ================================================================
+ * 7. 内容区
+ * ============================================================== */
+html.ga-admin .typecho-head-nav,
+html.ga-admin .typecho-head-nav .menu-bar {
+    display: none !important;
+}
+
+html.ga-admin .main {
+    padding: 18px 30px 48px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+}
+
+html.ga-admin .main > .container,
+html.ga-admin .main > .body.container {
+    width: auto !important;
+    max-width: 1640px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+}
+
+html.ga-admin .row.typecho-page-main {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+html.ga-admin a {
+    color: var(--ga-accent);
+}
+
+html.ga-admin a:hover {
+    color: var(--ga-accent-2);
+}
+
+html.ga-admin h1,
+html.ga-admin h2,
+html.ga-admin h3,
+html.ga-admin h4 {
+    color: var(--ga-txt);
+    font-weight: 600;
+}
+
+/* 页面标题 */
+html.ga-admin .typecho-page-title,
+html.ga-admin h2.typecho-page-title {
+    margin: 0 0 16px;
+    padding: 0 2px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+html.ga-admin .typecho-page-title h2 {
+    font-size: 20px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+html.ga-admin .typecho-page-title h2 a {
+    flex: none;
+    height: 28px;
+    line-height: 26px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid var(--ga-line);
+    background: var(--ga-glass-2);
+    color: var(--ga-txt-2);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+html.ga-admin .typecho-page-title h2 a:hover {
+    background: var(--ga-hover);
+    color: var(--ga-txt);
+    text-decoration: none;
+}
+
+html.ga-admin .typecho-page-title p {
+    margin: 6px 0 0;
+    color: var(--ga-txt-3);
+    font-size: 12.5px;
+}
+
+/* 主内容卡片 */
+html.ga-admin .typecho-page-main {
+    position: relative;
+    padding: 20px 22px;
+    border-radius: var(--ga-radius);
+    border: 1px solid var(--ga-line-strong);
+    background: var(--ga-glass);
+    -webkit-backdrop-filter: blur(var(--ga-blur)) saturate(160%);
+    backdrop-filter: blur(var(--ga-blur)) saturate(160%);
+    box-shadow: var(--ga-shadow), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+
+html.ga-admin.ga-dark .typecho-page-main {
+    box-shadow: var(--ga-shadow), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+html.ga-admin .typecho-page-sidebar,
+html.ga-admin .typecho-page-sidebar .typecho-page-main {
+    border-radius: var(--ga-radius);
+}
+
+/* 表格容器 */
+html.ga-admin .typecho-table-wrap {
+    padding: 18px 20px;
+    border-radius: var(--ga-radius);
+    border: 1px solid var(--ga-line-strong);
+    background: var(--ga-glass);
+    -webkit-backdrop-filter: blur(var(--ga-blur)) saturate(160%);
+    backdrop-filter: blur(var(--ga-blur)) saturate(160%);
+    box-shadow: var(--ga-shadow), inset 0 1px 0 rgba(255, 255, 255, .6);
+    overflow-x: auto;
+}
+
+html.ga-admin .typecho-page-main .typecho-table-wrap {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* 仪表盘 */
+html.ga-admin .welcome-board {
+    color: var(--ga-txt-2);
+    font-size: 13.5px;
+}
+
+html.ga-admin .welcome-board em {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--ga-accent);
+}
+
+html.ga-admin #start-link {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+html.ga-admin #start-link li {
+    margin: 0;
+}
+
+html.ga-admin #start-link li a {
+    display: inline-block;
+    height: 30px;
+    line-height: 28px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--ga-line);
+    background: var(--ga-glass-2);
+    color: var(--ga-txt);
+    font-size: 12.5px;
+    text-decoration: none;
+    transition: background-color .16s, transform .12s;
+}
+
+html.ga-admin #start-link li a:hover {
+    background: var(--ga-grad);
+    border-color: transparent;
+    color: #fff;
+    text-decoration: none;
+}
+
+html.ga-admin .typecho-dashboard section.latest-link {
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--ga-line);
+    background: var(--ga-glass-2);
+}
+
+html.ga-admin .typecho-dashboard section.latest-link h3 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--ga-txt);
+}
+
+html.ga-admin .typecho-dashboard section.latest-link ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+html.ga-admin .typecho-dashboard section.latest-link li {
+    display: flex;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 12.5px;
+    color: var(--ga-txt-2);
+    border-bottom: 1px dashed var(--ga-line);
+}
+
+html.ga-admin .typecho-dashboard section.latest-link li:last-child {
+    border-bottom: 0;
+}
+
+html.ga-admin .typecho-dashboard section.latest-link li span {
+    flex: none;
+    color: var(--ga-txt-3);
+}
+
+html.ga-admin .typecho-dashboard section.latest-link li a {
+    color: var(--ga-txt);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 表格 */
+html.ga-admin .typecho-list-table,
+html.ga-admin table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: transparent;
+}
+
+html.ga-admin .typecho-list-table th,
+html.ga-admin table th {
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    color: var(--ga-txt-3);
+    background: transparent;
+    border-bottom: 1px solid var(--ga-line);
+    white-space: nowrap;
+}
+
+html.ga-admin .typecho-list-table td,
+html.ga-admin table td {
+    padding: 12px;
+    font-size: 13px;
+    color: var(--ga-txt);
+    border-bottom: 1px solid var(--ga-line);
+    vertical-align: middle;
+}
+
+html.ga-admin .typecho-list-table tr:last-child td,
+html.ga-admin table tr:last-child td {
+    border-bottom: 0;
+}
+
+html.ga-admin .typecho-list-table tbody tr {
+    transition: background-color .16s;
+}
+
+html.ga-admin .typecho-list-table tbody tr:hover td {
+    background: var(--ga-glass-3);
+}
+
+html.ga-admin .typecho-list-table tbody tr:hover td:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+html.ga-admin .typecho-list-table tbody tr:hover td:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+/* 工具条 */
+html.ga-admin .typecho-list-operate {
+    margin: 0 0 14px;
+    padding: 0;
+}
+
+/* ================================================================
+ * 8. 表单
+ * ============================================================== */
+html.ga-admin input[type=text],
+html.ga-admin input[type=password],
+html.ga-admin input[type=email],
+html.ga-admin input[type=url],
+html.ga-admin input[type=number],
+html.ga-admin input[type=search],
+html.ga-admin textarea,
+html.ga-admin select {
+    border-radius: 10px !important;
+    border: 1px solid var(--ga-line) !important;
+    background: var(--ga-glass-2) !important;
+    color: var(--ga-txt) !important;
+    box-shadow: none;
+    transition: border-color .18s, box-shadow .18s, background-color .18s;
+}
+
+html.ga-admin input[type=text]:focus,
+html.ga-admin input[type=password]:focus,
+html.ga-admin input[type=email]:focus,
+html.ga-admin input[type=url]:focus,
+html.ga-admin input[type=number]:focus,
+html.ga-admin input[type=search]:focus,
+html.ga-admin textarea:focus,
+html.ga-admin select:focus {
+    outline: none;
+    border-color: var(--ga-accent) !important;
+    box-shadow: 0 0 0 3px rgba(109, 94, 252, .16) !important;
+    background: rgba(255, 255, 255, .8) !important;
+}
+
+html.ga-admin.ga-dark input:focus,
+html.ga-admin.ga-dark textarea:focus,
+html.ga-admin.ga-dark select:focus {
+    background: rgba(255, 255, 255, .1) !important;
+}
+
+html.ga-admin .typecho-option {
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--ga-line);
+}
+
+html.ga-admin .typecho-option:last-child {
+    border-bottom: 0;
+}
+
+html.ga-admin .typecho-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ga-txt);
+}
+
+html.ga-admin .description {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--ga-txt-3);
+}
+
+/* 按钮 */
+html.ga-admin .btn,
+html.ga-admin button:not(.ga-icon-btn):not(.ga-burger):not(.ga-collapse),
+html.ga-admin input[type=submit],
+html.ga-admin input[type=button] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--ga-line);
+    background: var(--ga-glass-2);
+    color: var(--ga-txt);
+    font-size: 12.5px;
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color .18s, color .18s, transform .12s, box-shadow .18s;
+}
+
+html.ga-admin .btn:hover,
+html.ga-admin button:not(.ga-icon-btn):not(.ga-burger):not(.ga-collapse):hover,
+html.ga-admin input[type=submit]:hover {
+    background: var(--ga-hover);
+    color: var(--ga-txt);
+    text-decoration: none;
+}
+
+html.ga-admin .btn:active,
+html.ga-admin button:active {
+    transform: translateY(1px);
+}
+
+html.ga-admin .btn.primary,
+html.ga-admin button.primary,
+html.ga-admin input[type=submit].primary {
+    border-color: transparent;
+    background: var(--ga-grad);
+    color: #fff;
+    box-shadow: var(--ga-glow);
+}
+
+html.ga-admin .btn.primary:hover,
+html.ga-admin button.primary:hover,
+html.ga-admin input[type=submit].primary:hover {
+    color: #fff;
+    filter: brightness(1.06);
+}
+
+html.ga-admin .btn.small {
+    height: 26px;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+/* 提示条 */
+html.ga-admin .message {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--ga-line-strong);
+    background: var(--ga-glass);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--ga-shadow-sm);
+    color: var(--ga-txt);
+}
+
+html.ga-admin .message.notice {
+    border-left: 3px solid var(--ga-accent);
+}
+
+html.ga-admin .message.success {
+    border-left: 3px solid #2fbf71;
+}
+
+html.ga-admin .message.error {
+    border-left: 3px solid #f0563d;
+}
+
+/* 分页 */
+html.ga-admin .typecho-pager {
+    margin-top: 16px;
+}
+
+html.ga-admin .typecho-pager a,
+html.ga-admin .typecho-pager li.current a {
+    display: inline-block;
+    padding: 0 10px;
+    height: 28px;
+    line-height: 28px;
+    border-radius: 9px;
+    border: 1px solid var(--ga-line);
+    background: var(--ga-glass-2);
+    color: var(--ga-txt-2);
+}
+
+html.ga-admin .typecho-pager li.current a {
+    background: var(--ga-grad);
+    border-color: transparent;
+    color: #fff;
+}
+
+html.ga-admin .typecho-pager a:hover {
+    background: var(--ga-hover);
+    text-decoration: none;
+}
+
+/* 选项卡 */
+html.ga-admin .typecho-option-tabs a {
+    border-radius: 10px;
+    border: 1px solid var(--ga-line);
+    background: var(--ga-glass-2);
+    margin-right: 6px;
+    color: var(--ga-txt-2);
+}
+
+html.ga-admin .typecho-option-tabs li.current a,
+html.ga-admin .typecho-option-tabs li.active a {
+    background: var(--ga-grad);
+    border-color: transparent;
+    color: #fff;
+}
+
+/* 编辑器按钮条 */
+html.ga-admin #wmd-button-bar {
+    background: var(--ga-glass-2);
+    border-radius: 12px;
+    border: 1px solid var(--ga-line);
+}
+
+/* ================================================================
+ * 9. 撰写页全屏编辑：自动让位
+ * ============================================================== */
+html.ga-admin.ga-fs #ga-side {
+    display: none;
+}
+
+html.ga-admin.ga-fs body {
+    padding-left: 0 !important;
+}
+
+html.ga-admin.ga-fs .main {
+    padding: 0;
+}
+
+/* ================================================================
+ * 10. 移动端抽屉
+ * ============================================================== */
+html.ga-admin .ga-burger,
+html.ga-admin .ga-mask {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    html.ga-admin body,
+    html.ga-admin.ga-mini body {
+        padding-left: 0 !important;
+    }
+
+    html.ga-admin #ga-side {
+        width: var(--ga-side-w);
+        left: 8px;
+        top: 8px;
+        height: calc(100vh - 16px);
+        transform: translateX(calc(-100% - 16px));
+    }
+
+    html.ga-admin.ga-open #ga-side {
+        transform: none;
+    }
+
+    html.ga-admin .ga-burger {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        z-index: 1002;
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border-radius: 16px;
+        border: 1px solid var(--ga-line-strong);
+        background: var(--ga-grad);
+        color: #fff;
+        box-shadow: 0 14px 28px -12px var(--ga-accent);
+    }
+
+    html.ga-admin .ga-burger svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    html.ga-admin.ga-open .ga-mask {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(12, 16, 28, .45);
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+    }
+
+    html.ga-admin .main {
+        padding: 12px 14px 84px;
+    }
+
+    html.ga-admin .typecho-page-main,
+    html.ga-admin .typecho-table-wrap {
+        padding: 14px;
+    }
+}
+
+/* ================================================================
+ * 11. 控制台首页（网站概要）：三卡快捷入口
+ * ============================================================== */
+html.ga-admin .typecho-dashboard .row.typecho-page-main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+    margin: 0 -10px;
+}
+
+html.ga-admin .typecho-dashboard .row.typecho-page-main > [class*="col-"] {
+    float: none;
+    width: auto;
+    max-width: none;
+}
+
+html.ga-admin .typecho-dashboard .welcome-board {
+    grid-column: 1 / -1;
+    margin-bottom: 2px;
+}
+
+/* 三张卡片 */
+html.ga-admin .ga-dash-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+    margin: 18px 0 6px;
+}
+
+html.ga-admin .ga-dash-card {
+    --ga-tone: #467b96;
+    --ga-tone-line: rgba(70, 123, 150, .5);
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 26px 24px 22px;
+    border: 1px solid var(--ga-line);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .48);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    box-shadow: var(--ga-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, .8);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+html.ga-admin .ga-dash-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--ga-tone-line);
+    box-shadow: 0 22px 40px -26px rgba(28, 33, 72, .5), inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+
+html.ga-admin .ga-dash-card.ga-t-cyan {
+    --ga-tone: #2f8fd8;
+    --ga-tone-line: rgba(47, 143, 216, .5);
+}
+
+html.ga-admin .ga-dash-card.ga-t-red {
+    --ga-tone: #d1495b;
+    --ga-tone-line: rgba(209, 73, 91, .5);
+}
+
+html.ga-admin .ga-dash-card > h4 {
+    margin: 0 0 16px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ga-txt-2);
+    letter-spacing: .3px;
+}
+
+html.ga-admin .ga-dash-btns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+html.ga-admin .ga-dash-btns > li {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    min-width: 0;
+}
+
+/* 只有一两个入口的卡（主题管理 / 其他）走两列，容得下「xx主题设置」这种长名字 */
+html.ga-admin .ga-dash-btns.ga-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html.ga-admin .ga-dash-btns > li > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 8px 6px;
+    border: 1px solid var(--ga-tone-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .5);
+    color: var(--ga-tone);
+    font-size: 12.5px;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background .18s, color .18s, box-shadow .18s, transform .12s;
+}
+
+html.ga-admin .ga-dash-btns > li > a:hover {
+    background: var(--ga-tone);
+    color: #fff;
+    box-shadow: 0 10px 22px -14px var(--ga-tone);
+}
+
+html.ga-admin .ga-dash-btns .balloon {
+    min-width: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #e5484d;
+    color: #fff;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+}
+
+/* 首页两栏（最近文章 / 最近回复） */
+html.ga-admin .typecho-dashboard .latest-link {
+    margin: 0;
+    padding: 20px 22px;
+    border: 1px solid var(--ga-line);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .48);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    box-shadow: var(--ga-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+
+html.ga-admin.ga-dark .ga-dash-card,
+html.ga-admin.ga-dark .typecho-dashboard .latest-link {
+    background: rgba(24, 28, 44, .5);
+    box-shadow: var(--ga-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+html.ga-admin.ga-dark .ga-dash-btns > li > a {
+    background: rgba(255, 255, 255, .05);
+}
+
+/* ================================================================
+ * 12. 控制台首页下方：左「插件说明」+ 右「Typecho 页脚」
+ * ============================================================== */
+html.ga-admin .typecho-dashboard .ga-home-cards {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 2px;
+}
+
+html.ga-admin .ga-card2 {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--ga-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .62);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    box-shadow: var(--ga-shadow-sm);
+}
+
+html.ga-admin .ga-card2 > h4 {
+    margin: 0;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--ga-line);
+    background: rgba(120, 132, 178, .1);
+    color: var(--ga-txt);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+html.ga-admin .ga-card2 > .bd {
+    flex: 1;
+    padding: 18px 20px;
+    color: var(--ga-txt-2);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+html.ga-admin .ga-card2 > .bd > p {
+    margin: 0 0 8px;
+}
+
+html.ga-admin .ga-note-brand {
+    margin: 0 0 10px !important;
+    color: var(--ga-txt);
+    font-family: Georgia, "Times New Roman", "Songti SC", serif;
+    font-size: 24px;
+    letter-spacing: .5px;
+    line-height: 1.2;
+}
+
+html.ga-admin .ga-card2 .ga-note-meta {
+    margin: 0 0 4px;
+    color: var(--ga-txt-3);
+    font-size: 12.5px;
+}
+
+html.ga-admin .ga-card2 .ga-note-meta a {
+    color: var(--ga-accent);
+    text-decoration: none;
+}
+
+html.ga-admin .ga-card2 .ga-note-meta a:hover {
+    text-decoration: underline;
+}
+
+/* 搬进卡片里的官方页脚 */
+html.ga-admin .ga-card2 .typecho-foot-in-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+html.ga-admin .ga-card2 .typecho-foot-in-card .copyright {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+}
+
+html.ga-admin .ga-card2 .typecho-foot-in-card .copyright p {
+    margin: 0;
+    color: var(--ga-txt-2);
+    font-size: 12.5px;
+}
+
+/* Typecho 图标字体在卡片里容易退化成文字，这里只保留文字版权，避免出现两个「Typecho」 */
+html.ga-admin .ga-card2 .typecho-foot-in-card .copyright .i-logo-s {
+    display: none;
+}
+
+html.ga-admin .ga-card2 .typecho-foot-in-card .resource {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    color: var(--ga-txt-3);
+    font-size: 12.5px;
+    line-height: 1.9;
+}
+
+html.ga-admin .ga-card2 .typecho-foot-in-card .resource a {
+    color: var(--ga-accent);
+    text-decoration: none;
+}
+
+html.ga-admin.ga-dark .ga-card2 {
+    background: rgba(24, 28, 44, .55);
+}
+
+@media (max-width: 1000px) {
+    html.ga-admin .ga-dash-card {
+        flex: 1 1 calc(50% - 8px);
+    }
+}
+
+@media (max-width: 760px) {
+    html.ga-admin .typecho-dashboard .row.typecho-page-main,
+    html.ga-admin .typecho-dashboard .ga-home-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html.ga-admin .ga-dash-card {
+        flex: 1 1 100%;
+    }
+
+    html.ga-admin .ga-dash-btns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
