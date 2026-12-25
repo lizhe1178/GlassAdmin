@@ -235,7 +235,8 @@ class Plugin implements PluginInterface
     /**
      * 从 GitHub 仓库读取最新版本号（读 version.json，带本地缓存）
      *
-     * 设置里填了「owner/repo」才会联网；取不到时静默降级，不影响后台速度。
+     * 仓库地址与分支写死在本文件的 REPO / BRANCH 常量里，不开放给用户设置；
+     * 取不到时静默降级，不影响后台速度。
      *
      * @return array{version:string,download:string,notes:string}
      */
