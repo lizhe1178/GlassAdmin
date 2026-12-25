@@ -130,7 +130,9 @@ class Plugin implements PluginInterface
             'themedir' => (string) self::options()->theme,
             'repo'   => (string) $cfg['repo'],
             'latest' => $upd['version'],
-            'dlink'  => $upd['download'],
+            'dlink'  => trim((string) $cfg['repo']) !== ''
+                ? 'https://github.com/' . trim((string) $cfg['repo'])
+                : $upd['download'],
             'notes'  => $upd['notes'],
             'qq'     => (string) $cfg['qq'],
         );
@@ -271,9 +273,30 @@ class Plugin implements PluginInterface
             }
         }
 
-        $url  = 'https://raw.githubusercontent.com/' . $repo . '/' . $branch . '/version.json';
-        $body = self::httpGet($url);
-        $data = $body === '' ? null : json_decode($body, true);
+        // 多源：国内常用 CDN 优先，raw 兜底（raw.githubusercontent.com 在部分网络下会超时）
+        $mirrors = array(
+            'https://fastly.jsdelivr.net/gh/' . $repo . '@' . $branch . '/version.json',
+            'https://raw.githubusercontent.com/' . $repo . '/' . $branch . '/version.json',
+            'https://gcore.jsdelivr.net/gh/' . $repo . '@' . $branch . '/version.json',
+        );
+
+        $data = null;
+
+        foreach ($mirrors as $url) {
+            $body = self::httpGet($url);
+
+            if ($body === '') {
+                continue;
+            }
+
+            $data = json_decode($body, true);
+
+            if (is_array($data) && !empty($data['version'])) {
+                break;
+            }
+
+            $data = null;
+        }
 
         if (is_array($data) && !empty($data['version'])) {
             self::$remote = array(
@@ -313,8 +336,8 @@ class Plugin implements PluginInterface
             curl_setopt_array($ch, array(
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_TIMEOUT        => 6,
-                CURLOPT_CONNECTTIMEOUT => 4,
+                CURLOPT_TIMEOUT        => 4,
+                CURLOPT_CONNECTTIMEOUT => 3,
                 CURLOPT_SSL_VERIFYPEER => false,
                 CURLOPT_USERAGENT      => 'GlassAdmin/' . self::VERSION,
             ));
