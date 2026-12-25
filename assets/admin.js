@@ -158,7 +158,23 @@
         var head = el('div', 'ga-head');
         var brand = el('div', 'ga-brand');
         var logo = el('span', 'ga-logo');
-        logo.textContent = (site.charAt(0) || 'T').toUpperCase();
+        var qq = CFG.qq ? String(CFG.qq).replace(/\D/g, '') : '';
+
+        if (qq) {
+            var face = document.createElement('img');
+            face.className = 'ga-avatar-img';
+            face.src = 'https://q1.qlogo.cn/g?b=qq&nk=' + qq + '&s=100';
+            face.alt = site;
+            face.loading = 'lazy';
+            face.referrerPolicy = 'no-referrer';
+            face.addEventListener('error', function () {
+                logo.removeChild(face);
+                logo.textContent = (site.charAt(0) || 'T').toUpperCase();
+            });
+            logo.appendChild(face);
+        } else {
+            logo.textContent = (site.charAt(0) || 'T').toUpperCase();
+        }
 
         var brandText = el('span', 'ga-brand-t');
         var brandName = el('b');
@@ -574,16 +590,14 @@
         return box;
     }
 
-    /** 插件说明 + Typecho 页脚 两张卡（放控制台首页下方） */
+    /** 插件说明卡（单卡，控制台首页下方；不再搬 Typecho 页脚） */
     function buildInfoCards() {
         var home = CFG.home || 'https://www.xs2012.cn';
         var author = CFG.author || '李哲';
         var ver = CFG.ver || '1.0.0';
-        var site = CFG.site || '';
 
-        var grid = el('div', 'ga-home-cards');
+        var grid = el('div', 'ga-home-cards ga-home-single');
 
-        /* 左：插件说明 */
         var note = cardBox('插件说明');
         var bd = note.querySelector('.bd');
 
@@ -615,50 +629,41 @@
         upLink.href = upUrl;
         upLink.target = '_blank';
         upLink.rel = 'noopener';
-        upLink.textContent = repo ? ('github.com/' + repo) : upUrl.replace(/^https?:\/\//, '');
+        upLink.textContent = upUrl;
         up.appendChild(upLink);
         bd.appendChild(up);
 
-        var verLine = el('p', 'ga-note-meta');
+        /* 版本行：绿=最新版，红=需要更新并给「更新」按钮 */
         var latest = CFG.latest ? String(CFG.latest) : '';
+        var hasNew = latest !== '' && cmpVer(latest, ver) > 0;
 
-        if (latest && cmpVer(latest, ver) > 0) {
-            verLine.appendChild(document.createTextNode('您目前的版本：' + ver + '，发现新版本 '));
-            var newLink = el('a');
-            newLink.href = CFG.dlink || upUrl;
-            newLink.target = '_blank';
-            newLink.rel = 'noopener';
-            newLink.textContent = latest;
-            verLine.appendChild(newLink);
-            verLine.appendChild(document.createTextNode('，点击前往下载。'));
-        } else if (latest) {
-            verLine.textContent = '您目前的版本：' + ver + '，当前使用的是最新版本。';
+        var verLine = el('p', 'ga-note-meta ga-ver-line');
+        verLine.appendChild(document.createTextNode('当前版本：'));
+
+        var verTag = el('span', 'ga-ver-tag ' + (hasNew ? 'is-old' : 'is-new'));
+        verTag.textContent = 'v' + ver;
+        verLine.appendChild(verTag);
+
+        if (hasNew) {
+            var badge = el('span', 'ga-ver-badge is-old');
+            badge.textContent = '需要更新 → v' + latest;
+            verLine.appendChild(badge);
+
+            var btn = el('a', 'ga-update-btn');
+            btn.href = CFG.dlink || upUrl;
+            btn.target = '_blank';
+            btn.rel = 'noopener';
+            btn.textContent = '更新';
+            verLine.appendChild(btn);
         } else {
-            verLine.textContent = '您目前的版本：' + ver + '（未配置 GitHub 更新源，填上仓库后会在这里提示新版本）。';
+            var okBadge = el('span', 'ga-ver-badge is-new');
+            okBadge.textContent = latest ? '最新版' : '最新版（未配置更新源）';
+            verLine.appendChild(okBadge);
         }
 
         bd.appendChild(verLine);
 
-        /* 右：Typecho 页脚 */
-        var footCard = cardBox('Typecho 页脚');
-        var footBd = footCard.querySelector('.bd');
-        var foot = document.querySelector('footer.typecho-foot');
-
-        if (foot) {
-            var clone = foot.cloneNode(true);
-            clone.removeAttribute('style');
-            clone.className = 'typecho-foot-in-card';
-            footBd.appendChild(clone);
-            foot.style.display = 'none';
-        } else {
-            var tip = el('p');
-            tip.textContent = site ? '© ' + new Date().getFullYear() + ' ' + site + ' · Powered by Typecho'
-                : 'Powered by Typecho';
-            footBd.appendChild(tip);
-        }
-
         grid.appendChild(note);
-        grid.appendChild(footCard);
 
         return grid;
     }

@@ -165,12 +165,22 @@ html.ga-admin .ga-logo {
     border-radius: 12px;
     display: grid;
     place-items: center;
+    overflow: hidden;
     color: #fff;
     font-size: 15px;
     font-weight: 700;
     letter-spacing: .5px;
     background: var(--ga-grad);
     box-shadow: var(--ga-glow), inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+
+/* QQ 头像（取不到 QQ 号或图片加载失败时退回首字） */
+html.ga-admin .ga-logo .ga-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
 }
 
 html.ga-admin .ga-brand-t {
@@ -1328,7 +1338,7 @@ html.ga-admin.ga-dark .ga-dash-btns > li > a {
 }
 
 /* ================================================================
- * 12. 控制台首页下方：左「插件说明」+ 右「Typecho 页脚」
+ * 12. 控制台首页下方：插件说明（单卡，1.1.0 起去掉 Typecho 页脚卡）
  * ============================================================== */
 html.ga-admin .typecho-dashboard .ga-home-cards {
     grid-column: 1 / -1;
@@ -1336,6 +1346,10 @@ html.ga-admin .typecho-dashboard .ga-home-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     margin-top: 2px;
+}
+
+html.ga-admin .typecho-dashboard .ga-home-cards.ga-home-single {
+    grid-template-columns: minmax(0, 1fr);
 }
 
 html.ga-admin .ga-card2 {
@@ -1394,6 +1408,72 @@ html.ga-admin .ga-card2 .ga-note-meta a {
 
 html.ga-admin .ga-card2 .ga-note-meta a:hover {
     text-decoration: underline;
+}
+
+/* 版本行：绿=最新版，红=需要更新 */
+html.ga-admin .ga-ver-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px !important;
+}
+
+html.ga-admin .ga-ver-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .2px;
+    line-height: 1.7;
+}
+
+html.ga-admin .ga-ver-tag.is-new {
+    color: #0f7b47;
+    background: rgba(28, 176, 108, .14);
+    border: 1px solid rgba(28, 176, 108, .38);
+}
+
+html.ga-admin .ga-ver-tag.is-old {
+    color: #b3261e;
+    background: rgba(229, 72, 77, .13);
+    border: 1px solid rgba(229, 72, 77, .38);
+}
+
+html.ga-admin .ga-ver-badge {
+    font-size: 12px;
+}
+
+html.ga-admin .ga-ver-badge.is-new {
+    color: #0f7b47;
+}
+
+html.ga-admin .ga-ver-badge.is-old {
+    color: #b3261e;
+    font-weight: 600;
+}
+
+html.ga-admin .ga-update-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 14px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, #e5484d, #c62a2f);
+    color: #fff !important;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none !important;
+    box-shadow: 0 8px 18px -10px rgba(198, 42, 47, .9);
+    transition: transform .12s, box-shadow .18s, filter .18s;
+}
+
+html.ga-admin .ga-update-btn:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px -12px rgba(198, 42, 47, .95);
 }
 
 /* 搬进卡片里的官方页脚 */
