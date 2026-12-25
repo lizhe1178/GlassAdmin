@@ -504,7 +504,7 @@ class Plugin implements PluginInterface
             null,
             '',
             _t('自定义美化代码'),
-            _t('可写 CSS，也可用 <style>…</style> 或 <script>…</script> 包裹；只放行这两类标签，保存后注入后台所有页面。')
+            _t('可写 CSS，也可用 style 或 script 标签整体包裹；只放行这两类标签，保存后注入后台所有页面。')
         ));
 
         $form->addInput(new Textarea(
