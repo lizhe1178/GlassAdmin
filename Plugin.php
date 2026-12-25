@@ -18,12 +18,12 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
  *
  * @package GlassAdmin
  * @author 李哲
- * @version 1.0.12
+ * @version 1.1.0
  * @link https://xs2012.cn
  */
 class Plugin implements PluginInterface
 {
-    const VERSION = '1.0.12';
+    const VERSION = '1.1.0';
     const NAME    = 'GlassAdmin';
 
     /** 是否已经通过 admin/header.php 注入过头信息 */
@@ -132,6 +132,7 @@ class Plugin implements PluginInterface
             'latest' => $upd['version'],
             'dlink'  => $upd['download'],
             'notes'  => $upd['notes'],
+            'qq'     => (string) $cfg['qq'],
         );
 
         $json = json_encode(
@@ -154,6 +155,17 @@ class Plugin implements PluginInterface
 
         if (!empty($cfg['custom'])) {
             $html .= '<style id="ga-custom">' . strip_tags($cfg['custom'], '<style>') . '</style>' . "\n";
+        }
+
+        // 自定义美化代码：可写 CSS，也可用 <style>/<script> 包裹；只放行这两类标签
+        if (!empty($cfg['code'])) {
+            $code = strip_tags((string) $cfg['code'], '<style><script>');
+
+            if (stripos($code, '<style') === false && stripos($code, '<script') === false) {
+                $code = '<style id="ga-code">' . $code . '</style>';
+            }
+
+            $html .= $code . "\n";
         }
 
         return $html;
@@ -341,6 +353,8 @@ class Plugin implements PluginInterface
             'dark'      => 0,
             'mini'      => 0,
             'custom'    => '',
+            'code'      => '',
+            'qq'        => '2753662571',
             'repo'      => '',
             'branch'    => 'main',
         );
@@ -452,6 +466,22 @@ class Plugin implements PluginInterface
             'main',
             _t('仓库分支'),
             _t('默认 main，老仓库是 master 时改这里。')
+        ));
+
+        $form->addInput(new Text(
+            'qq',
+            null,
+            '2753662571',
+            _t('侧边栏头像 QQ 号'),
+            _t('填 QQ 号，侧边栏顶部头像会自动取 QQ 头像（q1.qlogo.cn）；留空则显示站点首字。')
+        ));
+
+        $form->addInput(new Textarea(
+            'code',
+            null,
+            '',
+            _t('自定义美化代码'),
+            _t('可写 CSS，也可用 <style>…</style> 或 <script>…</script> 包裹；只放行这两类标签，保存后注入后台所有页面。')
         ));
 
         $form->addInput(new Textarea(
