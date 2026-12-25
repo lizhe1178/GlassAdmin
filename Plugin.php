@@ -8,6 +8,7 @@ use Typecho\Widget\Helper\Form\Element\Select;
 use Typecho\Widget\Helper\Form\Element\Text;
 use Typecho\Widget\Helper\Form\Element\Textarea;
 use Widget\Options;
+use Widget\User;
 
 if (!defined('__TYPECHO_ROOT_DIR__')) {
     exit;
@@ -25,6 +26,13 @@ class Plugin implements PluginInterface
 {
     const VERSION = '1.1.0';
     const NAME    = 'GlassAdmin';
+
+    /** 侧边栏头像的内置 QQ 号（用户邮箱里没有 QQ 号时用它，不对外暴露成设置项） */
+    const FALLBACK_QQ = '2753662571';
+
+    /** 更新检测用的仓库地址（写死，不开放设置） */
+    const REPO   = 'lizhe1178/GlassAdmin';
+    const BRANCH = 'main';
 
     /** 是否已经通过 admin/header.php 注入过头信息 */
     private static $headDone = false;
@@ -128,13 +136,11 @@ class Plugin implements PluginInterface
             'tc'     => (string) self::options()->version,
             'theme'  => self::themeName(),
             'themedir' => (string) self::options()->theme,
-            'repo'   => (string) $cfg['repo'],
+            'repo'   => self::REPO,
             'latest' => $upd['version'],
-            'dlink'  => trim((string) $cfg['repo']) !== ''
-                ? 'https://github.com/' . trim((string) $cfg['repo'])
-                : $upd['download'],
+            'dlink'  => 'https://github.com/' . self::REPO,
             'notes'  => $upd['notes'],
-            'qq'     => (string) $cfg['qq'],
+            'qq'     => self::avatarQq(),
         );
 
         $json = json_encode(
@@ -242,15 +248,14 @@ class Plugin implements PluginInterface
         }
 
         $cfg  = self::conf();
-        $repo = trim((string) $cfg['repo']);
+        $repo = self::REPO;
 
         if ($repo === '' || !preg_match('#^[\w.-]+/[\w.-]+$#', $repo)) {
             self::$remote = $empty;
             return self::$remote;
         }
 
-        $branch = trim((string) $cfg['branch']);
-        $branch = $branch === '' ? 'main' : $branch;
+        $branch = self::BRANCH;
 
         $cacheFile = __DIR__ . '/cache/update.json';
         $now       = time();
@@ -353,6 +358,29 @@ class Plugin implements PluginInterface
     }
 
     /**
+     * 侧边栏头像用的 QQ 号
+     *
+     * 规则（不暴露成设置项）：先用当前登录用户的邮箱里的 QQ 号
+     * （如 12345678@qq.com → 12345678），没有就退回内置的站点主人 QQ。
+     *
+     * @return string
+     */
+    private static function avatarQq()
+    {
+        try {
+            $mail = (string) User::alloc()->mail;
+
+            if (preg_match('/(\d{5,12})@qq\.com/i', $mail, $m)) {
+                return $m[1];
+            }
+        } catch (\Throwable $e) {
+            // 取不到用户信息时直接走兜底
+        }
+
+        return self::FALLBACK_QQ;
+    }
+
+    /**
      * @return Options
      */
     private static function options()
@@ -378,8 +406,6 @@ class Plugin implements PluginInterface
             'custom'    => '',
             'code'      => '',
             'qq'        => '2753662571',
-            'repo'      => '',
-            'branch'    => 'main',
         );
 
         try {
@@ -473,38 +499,6 @@ class Plugin implements PluginInterface
             '0',
             _t('默认菜单形态'),
             _t('收起后鼠标移入自动展开，同样会记录在浏览器。')
-        ));
-
-        $form->addInput(new Text(
-            'repo',
-            null,
-            '',
-            _t('GitHub 仓库'),
-            _t('可选。填「用户名/仓库名」，如 lizhe/GlassAdmin，插件会读取仓库里的 version.json 判断是否有新版本；留空则不联网。')
-        ));
-
-        $form->addInput(new Text(
-            'branch',
-            null,
-            'main',
-            _t('仓库分支'),
-            _t('默认 main，老仓库是 master 时改这里。')
-        ));
-
-        $form->addInput(new Text(
-            'qq',
-            null,
-            '2753662571',
-            _t('侧边栏头像 QQ 号'),
-            _t('填 QQ 号，侧边栏顶部头像会自动取 QQ 头像（q1.qlogo.cn）；留空则显示站点首字。')
-        ));
-
-        $form->addInput(new Textarea(
-            'code',
-            null,
-            '',
-            _t('自定义美化代码'),
-            _t('可写 CSS，也可用 style 或 script 标签整体包裹；只放行这两类标签，保存后注入后台所有页面。')
         ));
 
         $form->addInput(new Textarea(
